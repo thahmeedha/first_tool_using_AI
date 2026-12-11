@@ -1,25 +1,11 @@
 # First Tool-Using AI
 
-A lightweight Python application demonstrating **Gemini Function Calling (Tool Use)** with automated execution via **GitHub Actions**. Instead of guessing prices, the Gemini model calls a custom Python tool to fetch real-time product pricing from `products.json`.
+A simple Python script demonstrating AI function calling (tool use) by looking up product prices from a local JSON file.
 
-## Project Structure
+## How the Tool-Use Loop Works
 
-- `app.py` – Main Python script using the `google-genai` SDK and function calling.
-- `products.json` – Local JSON data store containing product names and prices.
-- `.github/workflows/run.yml` – GitHub Actions workflow to install dependencies and run the script automatically on push.
-
-## How It Works
-
-1. The user prompt (`"How much does a keyboard cost?"`) is sent to `gemini-3.5-flash` along with the `get_product_price` function as a tool.
-2. Gemini recognizes the need for external data, invokes `get_product_price("keyboard")`, and reads the value from `products.json`.
-3. The model returns the verified response (`A keyboard costs ₹1500.`).
-
-## Setup & Execution
-
-1. **Store API Key Securely**
-   - Go to **Settings → Secrets and variables → Actions** in this repository.
-   - Add a new repository secret named `GEMINI_API_KEY` with your Google AI Studio API key.
-
-2. **Run via GitHub Actions**
-   - Push any change to the `main` branch or trigger the **Run AI Script** workflow manually from the **Actions** tab.
-   - View the live output under the **`Run python app.py`** step.
+1. **User Prompt & Tool Definition:** The script sends the user's question (`"How much does a keyboard cost?"`) along with the `get_product_price` tool schema (function name, description, and parameters) to the AI model.
+2. **Model Decides to Call Tool:** The AI realizes it does not know the price on its own, so instead of guessing, it pauses and requests a function call: `get_product_price(product_name="keyboard")`.
+3. **Local Function Execution:** The Python script intercepts this request, runs `get_product_price("keyboard")`, reads `products.json`, and retrieves the result (`₹1500`).
+4. **Result Returned to AI:** The script sends the function's output back to the AI model as tool context.
+5. **Final Response Generation:** Using the retrieved price, the AI generates a natural language answer for the user (`"A keyboard costs ₹1500."`).
