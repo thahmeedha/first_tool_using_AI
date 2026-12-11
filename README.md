@@ -10,7 +10,7 @@ A lightweight Python application demonstrating **Gemini Function Calling (Tool U
 
 ## How It Works
 
-1. The user prompt (`"How much does a keyboard cost?"`) is sent to `gemini-2.5-flash` along with the `get_product_price` function as a tool.
+1. The user prompt (`"How much does a keyboard cost?"`) is sent to `gemini-3.5-flash` along with the `get_product_price` function as a tool.
 2. Gemini recognizes the need for external data, invokes `get_product_price("keyboard")`, and reads the value from `products.json`.
 3. The model returns the verified response (`A keyboard costs ₹1500.`).
 
